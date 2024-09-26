@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net6.0-windows;net48</TargetFrameworks>
+		<UseWPF>true</UseWPF>
+		<LangVersion>9.0</LangVersion>
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<Version>6.2.1</Version>
+		<Authors>Holger Maaß, Harold Linke</Authors>
+		<Description>Fahrpult-Client für Zusi</Description>
+		<Copyright>Copyright © 2017-2024 Holger Maaß, Harold Linke</Copyright>
+		<PackageReleaseNotes>added Führerstands-IDs 173-183</PackageReleaseNotes>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Exec Command="rem &quot;C:\Program Files (x86)\Microsoft SDKs\ClickOnce\SignTool\signtool.exe&quot; sign -f &quot;D:\development\Certificate\develop.pfx&quot; -p admin123 -fd sha256 -td sha256 -tr http://timestamp.digicert.com $(TargetPath)" />
+	</Target>
+
+	<ItemGroup>
+		<PackageReference Include="Sovoma" Version="6.2.0" />
+		<PackageReference Include="Sovoma.WPF" Version="6.7.3" />
+		<PackageReference Include="System.Text.Encoding.CodePages" Version="7.0.0" />
+		<PackageReference Include="ZusiKlassenLib" Version="6.3.2" />
+	</ItemGroup>
+</Project>

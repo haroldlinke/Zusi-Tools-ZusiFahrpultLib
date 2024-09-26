@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="ZusiFahrpultLib.ZusiRemote.AckHello" Collapsed="true">
+    <Position X="9.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAQAACAAAEJAAAAAAAAAAAAAAAEBQAAAACAAAAAAA=</HashCode>
+      <FileName>ZusiRemote\AckHello.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ZusiFahrpultLib.ZusiRemote.AckNeededData" Collapsed="true">
+    <Position X="11.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAQAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ZusiRemote\AckNeededData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ZusiFahrpultLib.ZusiRemote.FtdData" Collapsed="true">
+    <Position X="13" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAIAAEAAAAAAAAAAAAAAAAAgAAAAACA=</HashCode>
+      <FileName>ZusiRemote\FtdData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ZusiFahrpultLib.ZusiRemote.Operation" Collapsed="true">
+    <Position X="9.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAA=</HashCode>
+      <FileName>ZusiRemote\Operation.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ZusiFahrpultLib.ZusiRemote.ProgData" Collapsed="true">
+    <Position X="11.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAIAAAAAAAAAgAAAAAAAAgAAAAACA=</HashCode>
+      <FileName>ZusiRemote\ProgData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ZusiFahrpultLib.ZusiRemote.ZusiRemoteControlAttribute&lt;T&gt;" Collapsed="true">
+    <Position X="5.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAQAAAAAAAAAAAAAAAAAQAAAAAAAAAAgAQEAAAA=</HashCode>
+      <FileName>ZusiRemote\ZusiRemoteControlAttribute.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ZusiRemote.ZusiRemoteControlAttributeString" Collapsed="true">
+    <Position X="4.75" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEAAAAQAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAQIAAAA=</HashCode>
+      <FileName>ZusiRemote\ZusiRemoteControlAttributeString.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ZusiFahrpultLib.ZusiRemote.ZusiRemoteControlCommonAttribute" Collapsed="true">
+    <Position X="7" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAQAIAAAEEAAAAAAAAAAAAAAAAAAAAAAAQMAAAA=</HashCode>
+      <FileName>ZusiRemote\ZusiRemoteControlCommonAttribute.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ZusiFahrpultLib.ZusiRemote.ZusiRemoteControlNode" Collapsed="true">
+    <Position X="2.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAQAAAAIAgAFgAAiAIEgAAgAAAAAAAAIAAAAAEAAAA=</HashCode>
+      <FileName>ZusiRemote\ZusiRemoteControlNode.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ZusiFahrpultLib.ZusiRemote.ZusiRemoteControlItem" Collapsed="true">
+    <Position X="4.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAgAgAAAEAREQAAQAAAAAAAAAAAAAAEAAAA=</HashCode>
+      <FileName>ZusiRemote\ZusiRemoteControlItem.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ZusiRemote.ZusiRemoteHello" Collapsed="true">
+    <Position X="2.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQgAAAAAAAAA=</HashCode>
+      <FileName>ZusiRemote\ZusiRemoteHello.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ZusiFahrpultLib.ZusiRemote.ZusiRemoteID" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="13" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAEAAAAAAAAAEAEkAAAAAgAAAAAAYBAAAEAgBAAAiA=</HashCode>
+      <FileName>ZusiRemote\ZusiRemoteID.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ZusiRemote.ZusiRemoteParser" Collapsed="true">
+    <Position X="9.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AMAggAAAACAAAEAAAAQAAAAAAgAABQAAAAAAAAAAMAA=</HashCode>
+      <FileName>ZusiRemote\ZusiRemoteParser.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Interface Name="ZusiFahrpultLib.ZusiRemote.IZusiRemoteControlItem" Collapsed="true">
+    <Position X="9.5" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAgAgAAAAAREQAAAAAAAAAAAAAAAAAEAAAA=</HashCode>
+      <FileName>ZusiRemote\IZusiRemoteControlItem.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Enum Name="ZusiFahrpultLib.ZusiRemote.ZusiRemoteClientType" Collapsed="true">
+    <Position X="9.5" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ZusiRemote\ZusiRemoteHello.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

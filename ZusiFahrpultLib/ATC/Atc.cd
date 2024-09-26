@@ -1,0 +1,433 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="ZusiFahrpultLib.ATC.Atc" Collapsed="true">
+    <Position X="1.5" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ATC\Atc.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcBase" Collapsed="true">
+    <Position X="4.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAYQIAAkAABAAEBAoAAAAIAAAIAAAAABgAAAIAAAEAA=</HashCode>
+      <FileName>ATC\AtcBase.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcETCS" Collapsed="true">
+    <Position X="8.25" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgEAAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcETCS.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcETCSELOrder" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="10.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAUAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcETCSELOrder.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcETCSFunctionCheck" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="12.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcETCSFunctionCheck.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcETCSLevelAnnouncement" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="14.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAQBAAAAgAAABAAAAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcETCSLevelAnnouncement.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcETCSModeAnnouncement" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="16" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAQBAAAAgAAABAAAAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcETCSModeAnnouncement.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcETCSPreviewPoint" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="17.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAgAAABADAAAAAAAAAAAABAABQAABABAAAAAAAIAA=</HashCode>
+      <FileName>ATC\AtcETCSPreviewPoint.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcETCSRadio" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="19.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAABAAAAAA=</HashCode>
+      <FileName>ATC\AtcETCSRadioState.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcETCSRunningData" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="10.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQhCCABI5IAABGACkKAAQIAJFOiAIAhYAAgCYZAQAA=</HashCode>
+      <FileName>ATC\AtcETCSRunningData.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcETCSSettings" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="12.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>MEUAIAAMAKAQoAAEAsAAKQACAAgACAAVEAAAAAAAAQw=</HashCode>
+      <FileName>ATC\AtcETCSSettings.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcETCSTrainData" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="14.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>gAQAAAAABIAAAAAAACAAoACAACAIQAAAAAAACAAAABw=</HashCode>
+      <FileName>ATC\AtcETCSTrainData.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcFahrsperre" Collapsed="true">
+    <Position X="6" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcFahrsperre.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcFahrsperreRunningData" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="16" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAACAAAAAAACAAAAgBAAAAACACAAAAAEABA=</HashCode>
+      <FileName>ATC\AtcFahrsperreRunningData.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcFahrsperreSettings" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="17.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAUAAAAAAAAAAAAAAAAAAQACAAAAAAAQAAAAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcFahrsperreSettings.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcLZBFunctionCheck" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="19.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAACAAgAAAAABEAAAAAgAAAAAAAAAABCBIAAAgA=</HashCode>
+      <FileName>ATC\AtcLZBFunctionCheck.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcLZBTransmissionFailure" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="10.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEQAAAAEAAAAAAAAAAACAAAAAAAAAgBAAAAAAAAAIAA=</HashCode>
+      <FileName>ATC\AtcLZBTransmissionFailure.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcRunningData" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="1.25" Y="5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>LF0BACAGQf2eBWQi+feCSMhOAisyFNdoFSQ1QMBSPAw=</HashCode>
+      <FileName>ATC\AtcRunningData.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcSettings" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="12.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>IEUAEQAAgAAQAAABACBAgQACAACAAAAQgAkACAIAgAQ=</HashCode>
+      <FileName>ATC\AtcSettings.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcSystemIndex" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="14.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAIAAAAAAAAAAAAAAgAAQAAAAAAAAAAAEAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcSystemIndex.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcTrainData" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="16" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEQAAAAAAAAAAAABAAgACAIAAABAAAAAAAAgQAKAAAA=</HashCode>
+      <FileName>ATC\AtcTrainData.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcZBS" Collapsed="true">
+    <Position X="3.75" Y="2" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcZBS.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcZBSRunningData" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="17.75" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAKAAAAAQRAAgcACSCAQQAAoAAIAAAEAABAACAAA=</HashCode>
+      <FileName>ATC\AtcZBSRunningData.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcZBSSettings" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="19.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEUAAAAACAAQCAAGAAAACQACAAAAAAAUAAAABAAAQAw=</HashCode>
+      <FileName>ATC\AtcZBSSettings.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcZBSTrainData" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="10.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAIAAAAAAACAAiAIAACAAAAAAAAAACAAAABw=</HashCode>
+      <FileName>ATC\AtcZBSTrainData.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcZUBRunningData" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="12.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>hBQQACAAAAAABAAAAQCoAAAQQEABAAEgAAAgAVAAAAA=</HashCode>
+      <FileName>ATC\AtcZUBRunningData.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcZUBSettings" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="14.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAIAAAAAAAAAACAIAACAAAAAAAAAAAAAAABg=</HashCode>
+      <FileName>ATC\AtcZUBSettings.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="ZusiFahrpultLib.ATC.AtcObject" Collapsed="true">
+    <Position X="1.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcObject.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Interface Name="ZusiFahrpultLib.ATC.IAtc" Collapsed="true">
+    <Position X="10.75" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAIAAEAAAAAEAAAAAAAAAAAAAAAAAAgAAAAAAAEAA=</HashCode>
+      <FileName>ATC\Interfaces.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Enum Name="ZusiFahrpultLib.ATC.ETCSELOrder" Collapsed="true">
+    <Position X="19.5" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAgAAAAIAAAACg=</HashCode>
+      <FileName>ATC\AtcETCSELOrder.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ETCSFunctionCheckStatus" Collapsed="true">
+    <Position X="12.5" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAgAAgAAAAAABIAQAEAAAA=</HashCode>
+      <FileName>ATC\AtcETCSFunctionCheck.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ETCSAcknowledgeState" Collapsed="true">
+    <Position X="17.75" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACAAAAAAAAAIAAAAAAAAAABAAAQIAAAAAAAAAAAAQAA=</HashCode>
+      <FileName>ATC\AtcETCSLevelAnnouncement.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ETCSPreviewPointKind" Collapsed="true">
+    <Position X="17.75" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAEAAAAAAEBAAAAAAAAAAAACAAAAAEAAACA=</HashCode>
+      <FileName>ATC\AtcETCSPreviewPoint.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ETCSPreviewPointParameter" Collapsed="true">
+    <Position X="19.5" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAgAAAAIAAAACA=</HashCode>
+      <FileName>ATC\AtcETCSPreviewPoint.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ETCSRadioState" Collapsed="true">
+    <Position X="10.75" Y="8" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CAAAAAAAAAAAQAECAAAAAAAAAAAAACCAAAAAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcETCSRadioState.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ETCSReasonForcedBraking" Collapsed="true">
+    <Position X="12.5" Y="8" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAgAAAAAAAAAAAAAAAIAAEIIAAQAAAQhAAAAAEEAAAA=</HashCode>
+      <FileName>ATC\AtcETCSRunningData.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.TAFState" Collapsed="true">
+    <Position X="12.5" Y="8.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAACAAQQAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcETCSRunningData.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ETCSEmergencyCall" Collapsed="true">
+    <Position X="10.75" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAACABAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAA=</HashCode>
+      <FileName>ATC\AtcETCSRunningData.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ETCSStatus" Collapsed="true">
+    <Position X="14.25" Y="8" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABAAAAAAAABAAAAAAAAAAAAIAAAAAAAAgAAAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcETCSSettings.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ETCSLevel" Collapsed="true">
+    <Position X="14.25" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAICA=</HashCode>
+      <FileName>ATC\AtcETCSSettings.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ETCSMode" Collapsed="true">
+    <Position X="16" Y="7.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>CAAAIAABAAAAAEAAAACAACAAkBCAIAAAAABAAIAAwiU=</HashCode>
+      <FileName>ATC\AtcETCSSettings.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.TAFMode" Collapsed="true">
+    <Position X="10.75" Y="8.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAEAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAACA=</HashCode>
+      <FileName>ATC\AtcETCSSettings.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.AtcLZBTransmissionFailureStatus" Collapsed="true">
+    <Position X="12.5" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAACAgAAAAAIAAAAAAAAAAAIAAAAAAAAACAAAASg=</HashCode>
+      <FileName>ATC\AtcLZBTransmissionFailure.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.StatusTrainControl" Collapsed="true">
+    <Position X="19.5" Y="8" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAAAAAAAAAAAAAAAAAAEEAAAAIAAAAgKAAAAAA=</HashCode>
+      <FileName>ATC\AtcRunningData.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ReasonForcedBraking" Collapsed="true">
+    <Position X="16" Y="8" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAIAAUQAAAAAIAAAADAIIAgAAAAQCIEBBAA=</HashCode>
+      <FileName>ATC\AtcRunningData.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.StatusIndusiHupe" Collapsed="true">
+    <Position X="17.75" Y="8" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ABAAAAAAAAAAAAAQAAAAAACAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcRunningData.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ATCMelderbild" Collapsed="true">
+    <Position X="14.25" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAACAAAAIAAAAAAAAAAAQAAAAAIAAQAAAAAQAAAAAA=</HashCode>
+      <FileName>ATC\AtcRunningData.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ATCLZBStatus" Collapsed="true">
+    <Position X="10.75" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAAAAAAAAAAAAIAAAABAAAJAIBAAAAAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcRunningData.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ATCLZBOrderStatus" Collapsed="true">
+    <Position X="19.5" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAAAAAAAAAAAAAABAAAIAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcRunningData.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ATCLZBEmergencyStopStatus" Collapsed="true">
+    <Position X="16" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAACABACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcRunningData.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ATCLZBMalfunctionStatus" Collapsed="true">
+    <Position X="17.75" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAQAAAAgCAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcRunningData.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ATCLZBELOrderStatus" Collapsed="true">
+    <Position X="14.25" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACQ=</HashCode>
+      <FileName>ATC\AtcRunningData.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.Zugart" Collapsed="true">
+    <Position X="17.75" Y="8.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAsCABA=</HashCode>
+      <FileName>ATC\AtcSettings.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.AtcLZBClearTextMessage" Collapsed="true">
+    <Position X="12.5" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAACAAAAAAAAAABgAAgAAAAAAAA=</HashCode>
+      <FileName>ATC\AtcSettings.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ATCZugart" Collapsed="true">
+    <Position X="16" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAsCABA=</HashCode>
+      <FileName>ATC\AtcTrainData.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ATCIndusiModus" Collapsed="true">
+    <Position X="10.75" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAACA=</HashCode>
+      <FileName>ATC\AtcTrainData.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ZBSReasonForcedBraking" Collapsed="true">
+    <Position X="14.25" Y="8.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAIQAAABAAQAQAAAAAAAAAFAAAA=</HashCode>
+      <FileName>ATC\AtcZBSRunningData.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ZusiFahrpultLib.ATC.ZBSState" Collapsed="true">
+    <Position X="16" Y="8.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAEAQAAQAAAAACAAIAAAAAAAAIEAQSE=</HashCode>
+      <FileName>ATC\AtcZBSSettings.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
