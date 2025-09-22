@@ -3,6 +3,7 @@ using Sovoma;
 using Sovoma.Network;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Net;
@@ -34,7 +35,7 @@ namespace ZusiFahrpultLib
         private readonly List<ZFtdID> _neededFtds = new();
         private readonly List<ZProgID> _neededProgs = new();
         private bool _needOperating;
-        private bool _autodetect;
+        private bool _autodetect = false;
         private IPEndPoint _remoteEp;
         private IPEndPoint _zusiEp;
         private bool _cancellationRequested;
@@ -52,11 +53,23 @@ namespace ZusiFahrpultLib
         public bool LogSocketExceptions { get; set; }
         public int WaitLoopTime { get; set; }
 
-        #endregion
+    public bool Autodetect
+    {
+      get
+      {
+        return _autodetect;
+      }
+      set
+      {
+        _autodetect = value;
+      }
+    }
 
-        #region events
+    #endregion
 
-        public event ClientConnectedEventHandler ClientConnected;
+    #region events
+
+    public event ClientConnectedEventHandler ClientConnected;
         public event DataReceivedEventHandler DataReceived;
         public event EventHandler Disconnected;
         public event DumpEventHandler Dump;
@@ -125,7 +138,7 @@ namespace ZusiFahrpultLib
         //---------------------------------------------------------------------
         public async void OpenAsync()
         {
-            _autodetect = true;
+            //_autodetect = false; can be set via public interface Autodetect
 
             try
             {
@@ -640,17 +653,33 @@ namespace ZusiFahrpultLib
 
                 if (_cancellationRequested || WaitLoopTime == 0)
                 {
-                    OnDisconnected();
+                  OnDisconnected();
                 }
                 else
                 {
+                  try
+                  {
+
                     _mreWaitLoop.Reset();
                     _mreWaitLoop.WaitOne(WaitLoopTime);
+                  }
+                  catch (Exception ex)
+                  {
+                    _log.Error(ex.ToString());
+                    _cancellationRequested = true;
+                  }
                 }
             }
+            try
+            {
 
-            _mreTaskFinished.Set();
-        }
+              _mreTaskFinished.Set();
+            }
+            catch (Exception ex)
+            {
+              _log.Error(ex.ToString());
+            }
+          }
 
         //---------------------------------------------------------------------
         private void Transmit(Socket socket, ZusiRemoteControlNode data)
