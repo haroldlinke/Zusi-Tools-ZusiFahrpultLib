@@ -5,11 +5,11 @@
 		<UseWPF>true</UseWPF>
 		<LangVersion>9.0</LangVersion>
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-		<Version>8.0.1</Version>
+		<Version>8.0.4</Version>
 		<Authors>Holger Maaß, Harold Linke</Authors>
 		<Description>Fahrpult-Client für Zusi</Description>
 		<Copyright>Copyright © 2017-2024 Holger Maaß, Harold Linke</Copyright>
-		<PackageReleaseNotes>added Führerstands-IDs 173-183</PackageReleaseNotes>
+		<PackageReleaseNotes>8.0.4: Wait-Handles erst nach Ende von Run() freigeben; 8.0.3: kein ObjectDisposedException beim Beenden waehrend der Warteschleife; 8.0.2: added Führerstands-IDs 173-183</PackageReleaseNotes>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<Nullable>enable</Nullable>
 	</PropertyGroup>
