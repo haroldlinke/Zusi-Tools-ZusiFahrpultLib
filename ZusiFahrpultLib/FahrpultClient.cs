@@ -1,4 +1,6 @@
-﻿using log4net;
+﻿// FahrpultClient.cs - Version: 8.0.4 (2026-12-06) - Wait-Handles nur freigeben, wenn Run() beendet ist (sonst ObjectDisposedException in WaitOne, im Debugger sichtbar)
+// FahrpultClient.cs - Version: 8.0.3 (2026-12-06) - Beenden waehrend der Warteschleife zwischen zwei Verbindungsversuchen: kein ObjectDisposedException mehr (kein Reset, Abbruch vor dem Warten pruefen, entsorgte Events abfangen)
+using log4net;
 using Sovoma;
 using Sovoma.Network;
 using System;
@@ -43,6 +45,8 @@ namespace ZusiFahrpultLib
         private ManualResetEvent _mreTaskFinished = new(false);
         private ManualResetEvent _mreWaitLoop = new(false);
         private Socket _socket;
+        private volatile bool _disposed; // 8.0.3: Events sind entsorgt
+        private volatile bool _running; // 8.0.4: Run() laeuft
 
         #region public properties
 
@@ -325,21 +329,30 @@ namespace ZusiFahrpultLib
 
                     _mreWaitLoop?.Set();
 
-                    bool shouldWait = _socket != null;
+                    //bool shouldWait = _socket != null; // 8.0.4
+                    bool shouldWait = _running; // 8.0.4: auch in der Warteschleife ohne Socket warten
                     if ( (_socket) != null )  // **HLI
                     {
                         CloseSocketSafe(ref _socket);
                     }
                     
+                    bool fertig = true; // 8.0.4
                     if (shouldWait)
                     {
-                        _mreTaskFinished.WaitOne(1100);
+                        //_mreTaskFinished.WaitOne(1100); // 8.0.4
+                        fertig = _mreTaskFinished.WaitOne(1100); // 8.0.4
                     }
 
+                    // 8.0.4: laeuft Run() noch (z.B. haengt in einem Verbindungsversuch), die Events nicht freigeben -
+                    // Run() benutzt sie noch einmal und endet dann wegen _cancellationRequested; der GC raeumt sie spaeter ab.
+                    if (fertig) // 8.0.4
+                    { // 8.0.4
+                    _disposed = true; // 8.0.3
                     //Dispose(ref _mreTaskFinished); **HLI
                     _mreTaskFinished?.Dispose();
                     //Dispose(ref _mreWaitLoop); **HLI
                     _mreWaitLoop?.Dispose(); 
+                    } // 8.0.4
                 }
                 catch (Exception ex)
                 {
@@ -474,6 +487,7 @@ namespace ZusiFahrpultLib
         //---------------------------------------------------------------------
         private void Run()
         {
+            _running = true; // 8.0.4
             byte[] readBuffer = new byte[1500];
             AckHello? ackHello = null;
 
@@ -660,9 +674,15 @@ namespace ZusiFahrpultLib
                   try
                   {
 
-                    _mreWaitLoop.Reset();
-                    _mreWaitLoop.WaitOne(WaitLoopTime);
+                    //_mreWaitLoop.Reset(); // 8.0.3: nur Dispose() setzt das Event - ein Reset koennte dieses Signal verschlucken
+                    //_mreWaitLoop.WaitOne(WaitLoopTime); // 8.0.3
+                    if (!_cancellationRequested) // 8.0.3: Dispose() kann waehrend des Verbindungsversuchs gekommen sein
+                      _mreWaitLoop.WaitOne(WaitLoopTime); // 8.0.3
                   }
+                  catch (ObjectDisposedException) // 8.0.3: Client wurde inzwischen entsorgt
+                  { // 8.0.3
+                    _cancellationRequested = true; // 8.0.3
+                  } // 8.0.3
                   catch (Exception ex)
                   {
                     _log.Error(ex.ToString());
@@ -673,8 +693,14 @@ namespace ZusiFahrpultLib
             try
             {
 
-              _mreTaskFinished.Set();
+              _running = false; // 8.0.4
+              //_mreTaskFinished.Set(); // 8.0.3
+              if (!_disposed) // 8.0.3
+                _mreTaskFinished.Set(); // 8.0.3
             }
+            catch (ObjectDisposedException) // 8.0.3: Dispose() hat nicht laenger gewartet
+            { // 8.0.3
+            } // 8.0.3
             catch (Exception ex)
             {
               _log.Error(ex.ToString());
