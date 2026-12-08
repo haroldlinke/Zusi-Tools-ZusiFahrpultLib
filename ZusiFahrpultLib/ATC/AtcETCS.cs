@@ -18,6 +18,9 @@ namespace ZusiFahrpultLib.ATC
             _runningData = new AtcETCSRunningData(from n in nodes
                                                   where n[_uidETCSRunningData] != null
                                                   select n[_uidETCSRunningData]);
+            // nicht genutzt bei ETCS, aber nie null lassen (AtcObject.Update greift darauf zu)
+            _zubSettings = new AtcZUBSettings();
+            _zubRunningData = new AtcZUBRunningData();
         }
     }
 }
