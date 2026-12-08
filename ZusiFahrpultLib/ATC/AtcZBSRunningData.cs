@@ -23,9 +23,9 @@ namespace ZusiFahrpultLib.ATC
         private AtcSystemIndex _oldSystemInfo;
         private ZBSReasonForcedBraking _internalReasonForcedBraking;
         private bool _lmU;
-        private bool? _melderG;
+        private StatusMelder _melderG;
         private bool _lmS;
-        private bool? _melderA;
+        private StatusMelder _melderA;
         private float _targetSpeed;
         private float _clearedSpeed;
         private bool _driveOnCommand;
@@ -101,7 +101,7 @@ namespace ZusiFahrpultLib.ATC
         }
 
         //---------------------------------------------------------------------
-        public bool? MelderG
+        public StatusMelder MelderG
         {
             get => _melderG;
             private set
@@ -129,7 +129,7 @@ namespace ZusiFahrpultLib.ATC
         }
 
         //---------------------------------------------------------------------
-        public bool? MelderA
+        public StatusMelder MelderA
         {
             get => _melderA;
             private set
@@ -194,6 +194,15 @@ namespace ZusiFahrpultLib.ATC
         { }
 
         //---------------------------------------------------------------------
+        private static StatusMelder ToStatusMelder(byte value) => value switch
+        {
+            0 => StatusMelder.Off,
+            1 => StatusMelder.On,
+            2 => StatusMelder.Flashing,
+            _ => StatusMelder.Unknown
+        };
+
+        //---------------------------------------------------------------------
         public override void Update(IUpdateable source)
         {
             if (source is AtcZBSRunningData z)
@@ -226,13 +235,13 @@ namespace ZusiFahrpultLib.ATC
                                 LMU = a.GetValue<bool>();
                                 break;
                             case 6: // Melder G
-                                MelderG = a.GetValue<bool?>();
+                                MelderG = ToStatusMelder(a.GetValue<byte>()); // 0 aus, 1 an, 2 blinkt
                                 break;
                             case 7: // Melder S
                                 LMS = a.GetValue<bool>();
                                 break;
                             case 8: // Melder A
-                                MelderA = a.GetValue<bool?>();
+                                MelderA = ToStatusMelder(a.GetValue<byte>()); // 0 aus, 1 an, 2 blinkt
                                 break;
                             case 9: // Zielgeschwindigkeit in m/s
                                 TargetSpeed = a.GetValue<float>();

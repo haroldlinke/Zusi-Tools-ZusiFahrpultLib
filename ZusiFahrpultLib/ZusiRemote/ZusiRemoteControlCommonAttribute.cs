@@ -11,6 +11,8 @@ namespace ZusiFahrpultLib.ZusiRemote
     {
         private static readonly ILog _log = LogManager.GetLogger(typeof(ZusiRemoteControlCommonAttribute));
 
+        private static readonly System.Collections.Generic.HashSet<string> _wrongSizeLogged = new();
+
         private readonly int _size;
 
         public int DataSize => _size;
@@ -71,31 +73,31 @@ namespace ZusiFahrpultLib.ZusiRemote
                 }
                 if (typeof(T) == typeof(short))
                 {
-                    return (T)(object)BitConverter.ToInt16(Value, 0);
+                    return (T)(object)(short)ReadInteger(typeof(T));
                 }
                 if (typeof(T) == typeof(ushort))
                 {
-                    return (T)(object)BitConverter.ToUInt16(Value, 0);
+                    return (T)(object)(ushort)ReadInteger(typeof(T));
                 }
                 if (typeof(T) == typeof(int))
                 {
-                    return (T)(object)BitConverter.ToUInt32(Value, 0);
+                    return (T)(object)(int)ReadInteger(typeof(T));
                 }
                 if (typeof(T) == typeof(uint))
                 {
-                    return (T)(object)BitConverter.ToUInt32(Value, 0);
+                    return (T)(object)(uint)ReadInteger(typeof(T));
                 }
                 if (typeof(T) == typeof(long))
                 {
-                    return (T)(object)BitConverter.ToInt64(Value, 0);
+                    return (T)(object)ReadInteger(typeof(T));
                 }
                 if (typeof(T) == typeof(float))
                 {
-                    return (T)(object)BitConverter.ToSingle(Value, 0);
+                    return _size >= 4 ? (T)(object)BitConverter.ToSingle(Value, 0) : WrongSize<T>(4);
                 }
                 if (typeof(T) == typeof(double))
                 {
-                    return (T)(object)BitConverter.ToDouble(Value, 0);
+                    return _size >= 8 ? (T)(object)BitConverter.ToDouble(Value, 0) : WrongSize<T>(8);
                 }
                 if (typeof(T) == typeof(string))
                 {
@@ -109,6 +111,52 @@ namespace ZusiFahrpultLib.ZusiRemote
             }
 
             return default;
+        }
+
+        //---------------------------------------------------------------------
+        // Ganzzahl gemaess der tatsaechlich empfangenen Laenge lesen
+        // (Byte, Word/SmallInt, Cardinal/Integer, Int64). Zusi schickt manche Werte
+        // mit anderer Laenge als in der Doku angegeben; frueher fuehrte das zu einer
+        // ArgumentException in BitConverter.
+        private long ReadInteger(Type requested)
+        {
+            int expected = requested == typeof(short) || requested == typeof(ushort) ? 2
+                         : requested == typeof(long) ? 8 : 4;
+            if (_size != expected)
+            {
+                LogWrongSize(requested, expected);
+            }
+            bool signed = requested == typeof(short) || requested == typeof(int) || requested == typeof(long);
+            return _size switch
+            {
+                0 => 0,
+                1 => signed ? (sbyte)Value[0] : Value[0],
+                2 or 3 => signed ? BitConverter.ToInt16(Value, 0) : BitConverter.ToUInt16(Value, 0),
+                >= 4 and < 8 => signed ? BitConverter.ToInt32(Value, 0) : BitConverter.ToUInt32(Value, 0),
+                _ => BitConverter.ToInt64(Value, 0),
+            };
+        }
+
+        //---------------------------------------------------------------------
+        private T WrongSize<T>(int expected)
+        {
+            LogWrongSize(typeof(T), expected);
+            return default;
+        }
+
+        //---------------------------------------------------------------------
+        private void LogWrongSize(Type requested, int expected)
+        {
+            string key = $"{UniqueID}|{requested.Name}|{_size}";
+            lock (_wrongSizeLogged)
+            {
+                if (!_wrongSizeLogged.Add(key))
+                {
+                    return; // nur einmal pro Attribut loggen
+                }
+            }
+            _log.WarnFormat("attribute {0}: expected {1} byte(s) for {2}, received {3}",
+                UniqueID, expected, requested.Name, _size);
         }
 
         //---------------------------------------------------------------------

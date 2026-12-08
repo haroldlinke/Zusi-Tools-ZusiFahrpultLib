@@ -1,6 +1,7 @@
 ﻿using log4net;
 using Sovoma;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
 using System.Linq;
 using ZusiFahrpultLib.ZusiRemote;
 
@@ -94,6 +95,10 @@ namespace ZusiFahrpultLib.ATC
     public IUpdateable RunningData => _runningData;
     public IUpdateable ZUBSettings => _zubSettings;
     public IUpdateable ZUBRunningData => _zubRunningData;
+    // zusaetzliche ETCS-Daten, wenn die Haupt-Bauart kein ETCS ist (sonst null)
+    public AtcETCS ETCS { get; private set; }
+    // zusaetzliche ZBS-Daten, wenn die Haupt-Bauart kein ZBS ist (sonst null)
+    public AtcZBS ZBS { get; private set; }
     //public IUpdateable ETCSSettings => _etcsSettings;
     //public IUpdateable ETCSRunningData => _etcsRunningData;
 
@@ -116,6 +121,8 @@ namespace ZusiFahrpultLib.ATC
 
       ix = string.IsNullOrEmpty(bauart) ? _lastSeenBauartIndex : _atcNames.IndexOf(bauart);
 
+      LogAtcNodes(nodes);
+
       if (ix == -1)
       {
         if (bauart != null)
@@ -123,6 +130,20 @@ namespace ZusiFahrpultLib.ATC
           if (bauart.StartsWith("ETCS"))  //**HLI test for ETCS
           {
             ix = 26;
+          }
+          else if (HasETCSBlock(nodes))
+          {
+            // unbekannter Bauartname, aber das Paket enthaelt einen ETCS-Block
+            // (00 65 -> 00 04 Einstellungen bzw. 00 05 Betriebsdaten)
+            _log.InfoFormat("Unknown atc name '{0}' with ETCS data, treated as ETCS", bauart);
+            ix = 26;
+          }
+          else if (bauart.Contains("ZBS") || HasZBSBlock(nodes))
+          {
+            // Bauartname weicht von "ZBS" ab, aber es ist ZBS (Name oder
+            // ZBS-Block 00 65 -> 00 08 bzw. 00 09 vorhanden)
+            _log.InfoFormat("Unknown atc name '{0}' with ZBS data, treated as ZBS", bauart);
+            ix = 25;
           }
         }
       }
@@ -138,6 +159,19 @@ namespace ZusiFahrpultLib.ATC
           int n when (n >= 26 && n <= 32) => new AtcETCS(bauart, nodes),
           _ => new AtcObject(bauart, nodes),
         };
+        if (result is not AtcETCS && HasETCSBlock(nodes))
+        {
+          // Fahrzeug mit mehreren Systemen (z.B. LZB/PZB plus ETCS): der erste
+          // Grundblock bestimmt die Bauart, die ETCS-Daten werden zusaetzlich
+          // mitgegeben, damit die ETCS-Baugruppe sie findet.
+          result.ETCS = new AtcETCS(ETCSBauart(nodes) ?? "ETCS", nodes);
+        }
+        if (result is not AtcZBS && HasZBSBlock(nodes))
+        {
+          // ZBS als weiteres System (z.B. neben Fahrsperre/PZB): ZBS-Daten
+          // zusaetzlich mitgeben, damit die ZBS-Baugruppe sie findet.
+          result.ZBS = new AtcZBS(BlockBauart(nodes, 8, 9) ?? "ZBS", nodes);
+        }
       }
       else
       {
@@ -152,6 +186,93 @@ namespace ZusiFahrpultLib.ATC
       }
 
       return result;
+    }
+
+    //---------------------------------------------------------------------
+    // Diagnose: einmalig je Kombination loggen, welche Zugbeeinflussungs-Knoten
+    // (00 65) Zusi schickt und welche Systemblöcke (00 02 .. 00 09) sie enthalten.
+    private static string _lastNodeInfo;
+    private static void LogAtcNodes(IEnumerable<ZusiRemoteControlNode> nodes)
+    {
+      List<string> parts = new();
+      foreach (ZusiRemoteControlNode n in nodes)
+      {
+        string b = n[_uidBauart] is ZusiRemoteControlCommonAttribute a ? a.GetValue<string>() : "?";
+        List<int> blocks = new();
+        for (int id = 2; id <= 9; id++)
+        {
+          if (n[new ZusiRemoteID(2, 10, 0x65, id)] != null)
+          {
+            blocks.Add(id);
+          }
+        }
+        parts.Add($"'{b}' [{string.Join(",", blocks)}]");
+      }
+      string info = $"{parts.Count} atc node(s): {string.Join("; ", parts)}";
+      if (info != _lastNodeInfo)
+      {
+        _lastNodeInfo = info;
+        _log.Info(info);
+      }
+    }
+
+    //---------------------------------------------------------------------
+    // Bauart des Grundblocks, der den ETCS-Block enthaelt
+    private static string ETCSBauart(IEnumerable<ZusiRemoteControlNode> nodes)
+    {
+      ZusiRemoteID uidETCSSettings = new(2, 10, 0x65, 4);
+      ZusiRemoteID uidETCSRunningData = new(2, 10, 0x65, 5);
+      foreach (ZusiRemoteControlNode n in nodes)
+      {
+        if ((n[uidETCSSettings] != null || n[uidETCSRunningData] != null)
+            && n[_uidBauart] is ZusiRemoteControlCommonAttribute a)
+        {
+          string b = a.GetValue<string>();
+          if (!string.IsNullOrEmpty(b))
+          {
+            return b;
+          }
+        }
+      }
+      return null;
+    }
+
+    //---------------------------------------------------------------------
+    // Bauart des Grundblocks, der einen der angegebenen Systembloecke enthaelt
+    private static string BlockBauart(IEnumerable<ZusiRemoteControlNode> nodes, int id1, int id2)
+    {
+      ZusiRemoteID uid1 = new(2, 10, 0x65, id1);
+      ZusiRemoteID uid2 = new(2, 10, 0x65, id2);
+      foreach (ZusiRemoteControlNode n in nodes)
+      {
+        if ((n[uid1] != null || n[uid2] != null)
+            && n[_uidBauart] is ZusiRemoteControlCommonAttribute a)
+        {
+          string b = a.GetValue<string>();
+          if (!string.IsNullOrEmpty(b))
+          {
+            return b;
+          }
+        }
+      }
+      return null;
+    }
+
+    //---------------------------------------------------------------------
+    // ZBS-Block (00 65 -> 00 08 Einstellungen bzw. 00 09 Betriebsdaten) vorhanden?
+    private static bool HasZBSBlock(IEnumerable<ZusiRemoteControlNode> nodes)
+    {
+      ZusiRemoteID uidZBSSettings = new(2, 10, 0x65, 8);
+      ZusiRemoteID uidZBSRunningData = new(2, 10, 0x65, 9);
+      return nodes.Any((n) => n[uidZBSSettings] != null || n[uidZBSRunningData] != null);
+    }
+
+    //---------------------------------------------------------------------
+    private static bool HasETCSBlock(IEnumerable<ZusiRemoteControlNode> nodes)
+    {
+      ZusiRemoteID uidETCSSettings = new(2, 10, 0x65, 4);
+      ZusiRemoteID uidETCSRunningData = new(2, 10, 0x65, 5);
+      return nodes.Any((n) => n[uidETCSSettings] != null || n[uidETCSRunningData] != null);
     }
 
     //---------------------------------------------------------------------
